@@ -12,15 +12,16 @@
 #define BLTH 4
 #define SNIPE 5
 
-#define battery 91
+#define BATTERY_RATIO 91
 
 &vbatt {
     compatible = "zmk,battery-voltage-divider";
     io-channels = <&adc 7>;
     power-gpios = <&gpio0 14 (GPIO_OPEN_DRAIN | GPIO_ACTIVE_LOW)>;
-    output-ohms = <(battery*510000/100)>;
-    full-ohms = <(1000000 + battery*510000/100)>;
+    output-ohms = <(BATTERY_RATIO * 510000 / 100)>;
+    full-ohms = <(1000000 + BATTERY_RATIO * 510000 / 100)>;
 };
+
 
 
 / {
