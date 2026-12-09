@@ -1,17 +1,11 @@
-ㅑ
 manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-
     - name: badjeff
       url-base: https://github.com/badjeff
-
     - name: cormoran
       url-base: https://github.com/cormoran
-
-    # - name: cyboard
-    #   url-base: https://github.com/Cyboard-DigitalTailor
 
   projects:
     - name: zmk
@@ -42,6 +36,6 @@ manifest:
     - name: zmk-feature-module-physical-layout
       remote: cormoran
       revision: main
-      
+
   self:
     path: config
