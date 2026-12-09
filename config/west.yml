@@ -1,4 +1,4 @@
-
+ㅑ
 manifest:
   remotes:
     - name: zmkfirmware
@@ -23,9 +23,9 @@ manifest:
       remote: badjeff
       revision: zmk-0.3
 
-    # - name: zmk-pmw3610-driver
-    #   remote: cyboard
-    #   revision: startup_optimization
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
 
     - name: zmk-feature-runtime-macro
       remote: cormoran
@@ -42,6 +42,6 @@ manifest:
     - name: zmk-feature-module-physical-layout
       remote: cormoran
       revision: main
-
+      
   self:
     path: config
