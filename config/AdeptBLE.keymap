@@ -21,6 +21,11 @@
             key-positions = <2 3>;
             bindings = <&mkp RCLK>;
         };
+
+        bootloader {
+            bindings = <&bootloader>;
+            key-positions = <4 0 1 2 3 5>;
+        };
     };
 
     behaviors {
@@ -92,7 +97,7 @@
         bluetooth_layer {
             display-name = "Bluetooth";
             bindings = <
-&studio_unlock  &bt BT_SEL 0  &bt BT_SEL 1  &to 0  &bt BT_CLR  &bootloader
+&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &to 0  &bt BT_CLR  &studio_unlock
             >;
         };
 
