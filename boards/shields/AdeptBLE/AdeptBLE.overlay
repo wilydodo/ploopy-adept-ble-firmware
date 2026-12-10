@@ -89,6 +89,8 @@
         size = <100>;
         x = <75>;
         y = <100>;
+        linked-device-identifiers = "trackball@0";
+        linked-subsystems = "pmw3610", "runtime-input-processor";
     };
 };
 
