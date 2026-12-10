@@ -86,7 +86,7 @@
     trackball0: trackball0 {
         compatible = "cormoran,physical-layout-trackball";
         display-name = "Trackball";
-        size = <100>;
+        size = <50>;
         x = <75>;
         y = <100>;
         linked-device-identifiers = "trackball@0", "trackball_listener";
