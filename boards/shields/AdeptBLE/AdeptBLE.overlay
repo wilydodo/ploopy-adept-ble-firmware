@@ -81,6 +81,15 @@
                 ;
         };
     };
+
+    // DYA Studio 프리뷰 화면 트랙볼 표시
+    trackball0: trackball0 {
+        compatible = "cormoran,physical-layout-trackball";
+        display-name = "Trackball";
+        size = <100>;
+        x = <75>;
+        y = <100>;
+    };
 };
 
 &gpio0 {
@@ -129,35 +138,21 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "cormoran,pmw3610";
         reg = <0>;
         spi-max-frequency = <2000000>;
-        motion-gpios = <&xiao_d 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        res-cpi = <500>;
-        zephyr,axis-x = <INPUT_REL_X>;
-        zephyr,axis-y = <INPUT_REL_Y>;
+        irq-gpios = <&xiao_d 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        cpi = <500>;
+        evt-type = <INPUT_EV_REL>;
+        x-input-code = <INPUT_REL_X>;
+        y-input-code = <INPUT_REL_Y>;
         force-awake;
     };
 };
 
 / {
-  trackball_listener: trackball_listner {
-    compatible = "zmk,input-listener";
-    device = <&trackball>;
-
-    default {
-        layers = <DEFAULT>;
-        process-next;
+    trackball_listener {
+        compatible = "zmk,input-listener";
+        device = <&trackball>;
     };
-    scroll {
-        layers = <SCRLM SCRLH>;
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>, <&zip_xy_swap_mapper>, <&zip_xy_scaler 1 20>, <&zip_xy_to_scroll_mapper>;
-        process-next;
-    };
-    snipe {
-        layers = <SNIPE>;
-        input-processors = <&zip_xy_scaler 1 5>;
-        process-next;
-    };
-  };
 };
